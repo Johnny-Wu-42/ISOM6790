@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Square Calculator</title>
+</head>
+
+<body>
+    <form oninput = "calculate()">
+        <input id = "user" type = "range" min = 0 max = 50 step = 1 value = 0>
+        <p>
+            Square: <span id = "output"></span>
+        </p>
+    </form>
+
+    <script>
+        const user = document.getElementById("user")
+    
+        function calculate () {
+            const x = user.value;
+            const y = x * x
+            const z = document.getElementById("output");
+            z.textContent = y
+        }
+
+        calculate();
+    </script>
+</body>
+</html>

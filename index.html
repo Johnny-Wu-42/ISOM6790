@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ISOM6790: AI in Business</title>
+  <meta name="description" content="HKUST ISOM6790, Spring 2027. Class schedule, readings, assignments and an AI cost and payback calculator.">
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    .notice { 
+      padding: 1rem; 
+      background: cornsilk; 
+      border: 1px solid #ffe69c; 
+      border-radius: 6px; 
+      color: #664d03; 
+      max-width: 40rem;
+    }
+
+    td:first-child { 
+      white-space: nowrap; 
+    }
+
+    #calculator form { 
+      max-width: 34rem; 
+    }
+    
+    #calculator output { 
+      float: right; 
+      font-weight: 600; 
+    }
+
+    input[type="range"] { 
+      width: 100%; 
+      margin: .5rem 0 1rem; 
+      accent-color: #0d6efd; 
+    }
+
+    #result { 
+      border-top: 1px solid #dee2e6; 
+      padding-top: .75rem; 
+    }
+  </style>
+</head>
+
+<body>
+  <header id="top">
+    <p class="breadcrumb"><a href="https://hkust.edu.hk/">HKUST</a> <span>/<span></span> ISOM6790</p>
+
+    <h1>ISOM6790: AI in Business</h1>
+    <p><em>Spring 2027</em></p>
+  </header>
+
+  <!-- Navigator on the right; to be updated after meeting after Christmas; -->
+  <nav>
+    <div class="quick">
+      <h2>Quick links</h2>
+      <a href="https://canvas.ust.hk/courses/">HKUST Canvas</a>
+      <a href="#schedule">Lecture materials</a>
+      <a href="#assignments">Assignments</a>
+      <a href="#calculator">AI economics calculator</a>
+    </div>
+
+    <details open>
+      <summary>On this page</summary>
+      <ul>
+        <li><a href="#information">Course Information</a>
+          <ul>
+            <li><a href="#staff">Teaching Staff</a></li>
+            <li><a href="#schedule">Class Schedule</a></li>
+          </ul>
+        </li>
+
+        <li><a href="#resources">Course Resources</a>
+          <ul>
+            <li><a href="#readings">Readings</a></li>
+            <li><a href="#assignments">Assignments and Grading</a></li>
+          </ul>
+        </li>
+
+        <li><a href="#calculator">AI Economics Calculator</a></li>
+      </ul>
+    </details>
+  </nav>
+
+  <main>
+    <p class="notice">The schedule is tentative. Classes meet from 9:30 am to 12:50 pm (Hong Kong time).</p>
+
+    <h2 id="information">Course Information</h2>
+
+    <!-- Replace the link with the official Canvas website here: -->
+    <ul>
+      <li><a href="https://canvas.ust.hk/courses/">HKUST Canvas</a> (course list)</li>
+      <li><a href="#schedule">Lecture slides and handouts</a></li>
+
+      <!-- Put the official syllabus down here when it's ready: -->
+      <!-- <li><a href="???">Course syllabus (PDF)</a></li> -->
+    </ul>
+
+    <h3 id="staff">Teaching Staff</h3>
+    <ul>
+      <li>Instructor &mdash; Kevin Wei Wang</li>
+      <li>Teaching assistant and office hours &mdash; To be announced</li>
+    </ul>
+
+    <h3 id="schedule">Class Schedule</h3>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Date</th>
+          <th>Topic</th>
+          <th>Materials</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr>
+          <td>9 Apr</td>
+          <td>AI in business and opportunity identification</td>
+          <td>&mdash;</td>
+        </tr>
+
+        <tr>
+          <td>23 Apr</td>
+          <td>AI transformation, change management and upskilling</td>
+          <td>&mdash;</td>
+        </tr>
+
+        <tr>
+          <td>14 May</td>
+          <td>AI risk, governance and responsible deployment</td>
+          <td>&mdash;</td>
+        </tr>
+
+        <tr>
+          <td>28 May</td>
+          <td>AI economics and final team presentations</td>
+          <td><a href="#calculator">Calculator</a></td>
+        </tr>
+      </tbody>
+
+    </table>
+
+    <h2 id="resources">Course Resources</h2>
+
+    <h3 id="readings">Readings</h3>
+    <!-- To be updated here; may come with some new readings;  -->
+    <ul>
+      <li>Davenport and Ronanki, <a href="https://hbr.org/2018/01/artificial-intelligence-for-the-real-world">Artificial Intelligence for the Real World</a>.</li>
+      <li>Microsoft, <a href="https://cdn-dynmedia-1.microsoft.com/is/content/microsoftcorp/microsoft/final/en-us/microsoft-brand/documents/Microsoft-Responsible-AI-Standard-General-Requirements.pdf">Responsible AI Standard</a> (PDF).</li>
+    </ul>
+
+    <h3 id="assignments">Assignments and Grading</h3>
+
+    <ul>
+      <li>Group project and final presentation (60%)</li>
+      <li>Individual reflection memo (20%)</li>
+      <li>Class participation (20%)</li>
+    </ul>
+
+    <!-- Calculator is below; may start a new page to put this calculator; just a demo -->
+
+    <section id="calculator">
+      <h2>AI Economics Calculator</h2>
+      <p>A team reviews 800 emails a month. Each email takes 6 minutes by hand.
+        With AI, routine reviews take 2 minutes and exceptions take 7.
+        How long will it take to recover the setup cost?</p>
+
+      <form oninput = "calculate()">
+        <label for = "exceptions">Exception rate</label>
+        <output for = "exceptions" id = "rate">20%</output>
+        <input id = "exceptions" type="range" min="0" max="100" step="5" value="20">
+
+        <label for = "savings">Hours that cut overtime</label>
+        <output for = "savings" id="share">30%</output>
+        <input id = "savings" type="range" min="0" max="100" step="5" value="30">
+
+        <p id = "result">
+          Monthly net benefit: <strong id = "net">HK$280</strong>
+          <br>
+          <span id="hours">40 hours saved per month</span> &middot; <span id="payback">20 months to pay back</span>
+        </p>
+        <button type="button" onclick="this.form.reset(); calculate()">Reset assumptions</button>
+      </form>
+
+      <details>
+        <summary>Costs and assumptions</summary>
+        <p>Setup costs HK$5,600. Each month, the team spends HK$20 on AI usage
+          and HK$1,500 on operations. Overtime costs HK$150 per hour.</p>
+        <p>Only the selected share of saved hours reduces overtime. The same share applies to extra hours if reviews take longer. Payback is the setup
+          cost divided by the monthly net benefit, rounded up to a whole month.
+          There is no payback when the benefit is zero or negative.</p>
+      </details>
+    </section>
+  </main>
+
+  <script>
+
+    if (window.innerWidth < 800) {
+      document.querySelector("nav details").open = false;
+    }
+
+    const exceptions = document.getElementById("exceptions");
+    const savings = document.getElementById("savings");
+
+    function calculate() {
+      const rate = exceptions.value / 100;
+      const share = savings.value / 100;
+
+      const minutes = 2 * (1 - rate) + 7 * rate;
+      const hours = 800 * (6 - minutes) / 60;
+      const net = Math.round(hours * 150 * share - 1520);
+
+      document.getElementById("rate").textContent = exceptions + "%";
+      document.getElementById("share").textContent = savings.value + "%";
+      document.getElementById("net").textContent = net.toLocaleString("en-US", {
+        style: "currency", currency: "HKD", maximumFractionDigits: 0
+      });
+
+      const time = Number(Math.abs(hours).toFixed(1));
+      document.getElementById("hours").textContent =
+        time + (hours < 0 ? " extra hours per month" : " hours saved per month");
+
+      let payback = "No payback";
+      if (net > 0) {
+        payback = Math.ceil(5600 / net) + " months to pay back";
+      }
+      document.getElementById("payback").textContent = payback;
+    }
+
+    calculate();
+  </script>
+
+</body>
+</html>
